@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Photonic Frequency & Intensity Analyzer</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        body {
+            background: #0b0e14;
+            color: #00ffcc;
+            font-family: 'Courier New', monospace;
+            margin: 0;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .dashboard {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            max-width: 1200px;
+            margin: auto;
+        }
+
+        .panel {
+            border: 1px solid #1a2634;
+            padding: 15px;
+            border-radius: 8px;
+            background: #111;
+        }
+
+        video {
+            border-radius: 4px;
+            width: 100%;
+            max-width: 320px;
+            transform: scaleX(-1);
+            border: 1px solid #333;
+            margin-bottom: 10px;
+        }
+
+        #alert {
+            font-size: 1.5em;
+            font-weight: bold;
+            color: #ff3e3e;
+            height: 40px;
+            margin-bottom: 10px;
+            visibility: hidden;
+        }
+
+        #alert.active {
+            visibility: visible;
+            animation: blink 0.5s infinite;
+        }
+
+        @keyframes blink {
+            0% {
+                opacity: 1;
+            }
+
+            50% {
+                opacity: 0.3;
+            }
+
+            100% {
+                opacity: 1;
+            }
+        }
+
+        canvas {
+            width: 100% !important;
+            height: 280px !important;
+        }
+
+        h3 {
+            margin-top: 0;
+            color: #888;
+            font-size: 0.9em;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+    </style>
+</head>
+
+<body>
+    <h1>PHOTONIC IN-DOMAIN ANALYZER</h1>
+    <div id="alert">⚠️ OPTICAL SURGE DETECTED</div>
+
+    <div class="dashboard">
+        <div class="panel">
+            <h3>Sensor Feed (Center Probe)</h3>
+            <video id="videoFeed" autoplay playsinline></video>
+            <canvas id="timeChart"></canvas>
+        </div>
+        <div class="panel">
+            <h3>Frequency Spectrum (FFT)</h3>
+            <canvas id="freqChart"></canvas>
+            <p id="peakFreq" style="color: #ff00ff; font-weight: bold;"></p>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+
+</html>
